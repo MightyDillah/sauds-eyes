@@ -2,6 +2,10 @@
 
 Versions follow [semantic versioning](https://semver.org): a major bump changes how the skill behaves, a minor bump adds or sharpens a check, a patch fixes wording.
 
+## 1.1.0 — 2026-12-03
+
+- Walk: every job the purpose names is walked as its own flow, plus the switch between jobs.
+
 ## 1.0.0 — 2026-12-03
 
 First release.

@@ -22,9 +22,9 @@ You cannot see a screen or feel using one, and you feel equally sure whether you
 
 ## Review — before presenting your work, and when critiquing
 
-4. **Walk** the real use through time: start → act → result → the next thing the user wants. Look at the screen in each state.
+4. **Walk** the real use through time: start → act → result → the next thing the user wants. Walk every job the purpose names as its own flow, then the switch from one job to the next. Look at the screen in each state.
    - At every state: is the main control the one the user needs _now_? Is the user's next move reachable from here?
-   - Done when: every state of the flow is walked, including the state after the main action.
+   - Done when: every job and every switch between jobs is walked, including the state after the main action.
 5. **Every element answers to the purpose.** For each element, finish: "this helps the user [purpose step] by ___."
    - An element that cannot finish the sentence is a logic failure.
    - Then list what the purpose needs that is absent from the screen.
