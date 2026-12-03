@@ -17,6 +17,7 @@ You cannot see a screen or feel using one, and you feel equally sure whether you
 2. **What is lost.** What the user expected it to do for them that it does not. Ask when you cannot say.
    - Done when: you can name the loss in the user's terms.
 3. **Evidence.** Gather the real screen (screenshot or render) and the code as evidence for steps 1–2.
+   - The screen and the code are separate evidence. A screenshot measurement stands on its own; re-verifying against code confirms code claims and leaves screen findings in place.
    - With no screen available, state that the review is from code only and that layout and space are unchecked.
    - Done when: you have seen the screen itself, or stated it is unchecked.
 
@@ -35,6 +36,14 @@ You cannot see a screen or feel using one, and you feel equally sure whether you
    - Done when: every issue carries a concrete fix.
 8. **Rank.** Lead with the issues that break the purpose, each alone with its fix. Every block the space table flags is its own item, ranked among the purpose breakers, never folded into another fix. Visual polish follows, or is dropped. A long flat list signals you have not found the real problem.
    - Done when: the first item is the one that breaks the purpose.
+
+## The review you present
+
+Every review, and every revision of one, carries all three parts:
+
+1. The purpose line with its quoted source.
+2. The ranked issues, each with its fix.
+3. The space table with measured shares, or the line saying space is unchecked because no screen was available.
 
 ## Conduct
 
