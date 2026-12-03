@@ -1,6 +1,12 @@
 # Changelog
 
-Versions follow [semantic versioning](https://semver.org): a major bump changes how the skill behaves, a minor bump adds or sharpens a check, a patch fixes wording.
+Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
+
+## 1.2.1 — 2026-12-03
+
+- Evidence: with no screen, stop and ask to render it or for a screenshot; a code-only review is no longer allowed.
+- Walk: the walk is a written table (state, main control, next move, reachable), and it is a required part of every review.
+- README: the skill is for any agent, not only Claude Code.
 
 ## 1.2.0 — 2026-12-03
 

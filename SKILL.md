@@ -17,15 +17,15 @@ You cannot see a screen or feel using one, and you feel equally sure whether you
 2. **What is lost.** What the user expected it to do for them that it does not. Ask when you cannot say.
    - Done when: you can name the loss in the user's terms.
 3. **Evidence.** Gather the real screen (screenshot or render) and the code as evidence for steps 1–2.
+   - The review needs the screen. Code cannot recreate what the user sees, so with no screen in hand, stop: ask whether you may render it yourself, or ask the user for a screenshot of each state you will walk. Continue once you have it.
    - The screen and the code are separate evidence. A screenshot measurement stands on its own; re-verifying against code confirms code claims and leaves screen findings in place.
-   - With no screen available, state that the review is from code only and that layout and space are unchecked.
-   - Done when: you have seen the screen itself, or stated it is unchecked.
+   - Done when: you have seen the screen itself in every state you will walk.
 
 ## Review — before presenting your work, and when critiquing
 
 4. **Walk** the real use through time: start → act → result → the next thing the user wants. Walk every job the purpose names as its own flow, then the switch from one job to the next. Look at the screen in each state.
    - At every state: is the main control the one the user needs _now_? Is the user's next move reachable from here?
-   - Done when: every job and every switch between jobs is walked, including the state after the main action.
+   - Done when: a walk table exists with one row per state of each job and each switch — the state, its main control, the user's next move, and whether that move is reachable from here — including the state after the main action.
 5. **Every element answers to the purpose.** For each element, finish: "this helps the user [purpose step] by ___."
    - An element that cannot finish the sentence is a logic failure.
    - Then list what the purpose needs that is absent from the screen.
@@ -39,11 +39,12 @@ You cannot see a screen or feel using one, and you feel equally sure whether you
 
 ## The review you present
 
-Every review, and every revision of one, carries all three parts:
+Every review, and every revision of one, carries all four parts:
 
 1. The purpose line with its quoted source.
 2. The ranked issues, each with its fix.
-3. The space table with measured shares, or the line saying space is unchecked because no screen was available.
+3. The walk table.
+4. The space table with measured shares.
 
 ## Conduct
 
