@@ -6,17 +6,13 @@ An agent cannot see a screen or feel what using it is like, and it sounds equall
 
 ## What it makes the agent do
 
-**Before the task**
-1. **Purpose**: state what the feature is for, quoting the user or a doc about that feature. No source means asking first.
-2. **What is lost**: what the user expected that the screen does not give.
-3. **Evidence**: look at the real screen. With no screen, stop and ask to render it or for a screenshot.
+1. **Understand**: state what the feature is for, quoting the user or a doc about that feature (no source means asking first), and what the user lost.
+2. **Gather**: see the real screen in every state and transition (or stop and ask), then find references: how established apps in the category solve each job, the app's own reference screen, and ready components in the packages the app already uses, checked in their current docs.
+3. **Look**: fill the walk, elements, space and hard-rules tables.
+4. **Alerts**: run the slop alert (work that looks done but breaks the pattern or logic) and the bolt alert (changes made only because they were asked for) on every find, looping until a pass turns up nothing new.
+5. **Fix and rank**: take fixes from what exists (app patterns, then installed packages, then the category standard, a new build last) and lead with what breaks the purpose.
 
-**Review**
-4. **Walk** every job through time in a written table, including the screen after the main action.
-5. **Every element answers to the purpose**, and anything the purpose needs but the screen lacks is listed.
-6. **Space earns its information**, measured from the screenshot's pixel heights.
-7. **Fix in the app's language**: reuse its patterns before reaching for standard ones.
-8. **Rank**: what breaks the purpose comes first, each with its fix.
+**Hard rules** on every screen: tappable items contrast in every state, hints differ from typed text, looks match behaviour, content works the way the category's apps work, one shell, and one action, one target.
 
 ## Install
 

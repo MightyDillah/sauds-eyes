@@ -2,6 +2,18 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.2 — 2026-12-04
+
+- Restructured into Understand → Gather → Look → Alerts → Fix and rank; every rule lives in one place.
+- New References step: category apps, the app's reference screen, and installed packages checked in their current docs.
+- Screen and Walk cover keyboard states and transitions; anything clipped or covered is caught.
+- Elements cover chrome, what each control acts on, position against the category, and the fit of reused components.
+- Space measures blocks, gaps and control sizes.
+- New Alerts loop: Slop alert (each find widens the search) and Bolt alert (changes made only because they were asked for).
+- Fix from what exists: app patterns, then installed packages, then the category standard, a new build last; signature design kept.
+- Hard rules section: contrast in every state, hints versus entry, looks match behaviour, category gestures, one shell, one action one target.
+- The review you present has seven parts.
+
 ## 1.2.1 — 2026-12-03
 
 - Evidence: with no screen, stop and ask to render it or for a screenshot; a code-only review is no longer allowed.
