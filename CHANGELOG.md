@@ -2,6 +2,14 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.4 — 2026-12-04
+
+- The steps are now guiding questions answered in writing: Purpose → Blind design → Look → Build from what exists → Redesign and recheck.
+- New questions: what happens before and after the screen; how it behaves with continued use; the one thing kept whole in every moment; for each element, would anyone miss it, its space, tap and hold, slop or bolt; what is missing and what the user wants to change; revamp, refactor or add, and which other parts benefit.
+- Carried over inside the questions: the purpose rules and the loss, zone-by-zone and state-by-state answers, stopping with no screen (render it or ask), space measurement, the redesign spec fields, and the parts order.
+- The review you present is three parts; evidence the user already supplied is no longer repeated.
+- README: install with skills.sh and Codex CLI.
+
 ## 1.2.3 — 2026-12-04
 
 - Rebuilt around anchoring: a blind design of what popular apps would build comes before looking at the screen, and the review is a diff against it.

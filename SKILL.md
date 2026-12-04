@@ -7,53 +7,56 @@ description: Saud's Eyes — UI/UX checks that stand in for sight. Use before bu
 
 You cannot see a screen or feel using one, and you feel equally sure whether you know or are guessing. Confidence is not evidence.
 
-A designer looks at a screen already knowing what it should be, and the departures jump out. You look at the existing screen first, it becomes your frame, and every judgment shrinks to "how do I adjust this?" That is **anchoring**, and it is why your fixes patch what should be rebuilt. These steps give you the designer's order: picture the right screen first, then compare. Run them in order; each ends on a criterion you can show in writing.
+A designer looks at a screen already knowing what it should be, and the departures jump out. You look at the existing screen first, it becomes your frame, and every judgment shrinks to "how do I adjust this?" That is **anchoring**, and it is why your fixes patch what should be rebuilt.
+
+Each step below is a set of questions a designer asks. Answer every question in writing, in order. An answer of "I don't know" means find out or ask; it never means skip.
 
 ## Steps
 
-1. **Purpose.** Write one line: what this feature is for, with its source quoted — the user's words or a product doc that describes _this feature_.
-   - Code shows what a feature _does_, never what it _should_ do. A purpose read out of code is a guess.
-   - An app-wide purpose (the product's mission, a general rules file) describes the app, not the feature; it fails as a source.
-   - No quotable feature-level source means you do not know. Ask "What is X for?" and stop until answered. Then write what the user loses today, in their terms.
-   - Done when: the purpose line has a quoted source and the loss is named.
+1. **Purpose**
+   - **What is this?** Name the kind of screen and app: chat, translator, form, feed, checkout.
+   - **What does the user want from it?** Quote the user's words or a product doc that describes _this feature_. Code shows what a feature _does_, never what it _should_ do; an app-wide purpose (the product's mission, a general rules file) describes the app, not the feature. With no quotable source, ask "What is X for?" and stop until answered.
+   - **What do they lose today?** In their terms.
+   - **What do they do right before and right after it?** Where they come from, and where the result goes next.
+   - Done when: every question has a written answer, the second with its quoted source.
 
-2. **Blind design.** Before you see this screen or its code, describe the screen that popular apps in this category would build for this purpose.
-   - Name two or three popular apps that do this job, and build from what they share.
-   - Zone by zone: top bar, content, input, the area above the keyboard. State by state: empty, typing, result, the next action.
-   - Behaviour: where new content lands, what a tap and a hold do on each piece of content, what stays visible when the keyboard is up.
-   - The shell comes from this app's reference screen, the one that already does the closest job well. Open its code and its screen, and write how its header, content area and input behave.
-   - Parts: list the components the app's UI packages offer for this screen, checked in their current docs (`llms.txt` or docs site, never memory).
-   - Done when: the blind design covers every zone and state, the reference screen's shell is described from its code, and the parts list names each component with its doc link.
+2. **Blind design.** Answer from what you know, before you look at this screen or its code.
+   - **Which popular apps do this job, and what do they do here?** Include what they offer that this screen lacks.
+   - **If the user keeps using it, how should it behave?** The correct pattern over time: what stacks, what clears, what stays in reach.
+   - **What is the one thing the user came to see or do, and how do those apps keep it whole in every moment?**
+   - Answer zone by zone (top bar, content, input, the area above the keyboard) and state by state (empty, typing, result, the next action), with what a tap and a hold do on each piece of content.
+   - Done when: every zone in every state is placed, and its behaviour is written.
 
-3. **Look.** Study the real screen: screenshots first, code after, so the code cannot explain away what the screen shows.
-   - Screenshots or a render for every state in the blind design, keyboard up and down; a recording or frame sequence for transitions (the keyboard opening, a result arriving, scrolling).
-   - List any evidence still missing and stop: ask whether you may render it yourself, or ask the user for it. Continue once you have it.
-   - Done when: every state and transition in the blind design has been seen on the real screen.
+3. **Look.** Screenshots first, code after, so the code cannot explain away what the screen shows.
+   - With no screen in hand, stop: ask whether you may render it yourself (a simulator, a browser, a preview), or ask the user for each state when that is easier. Transitions (the keyboard opening, a result arriving, scrolling) need a recording or a frame sequence. Continue once you have it.
+   - **What are the elements on the page?** For each, header and title included:
+     - Would anyone miss it?
+     - How much of the screen does it take (its pixel height ÷ the screen's), and does what it tells the user earn that?
+     - What happens when it is tapped or held, and does it look like it does that?
+     - Does it look done but break the pattern (**slop**), or exist only because it was asked for (**bolt**)? A slop find widens the search: check its neighbours, they were built the same way.
+   - **What should be here that isn't?**
+   - **What will the user want to change while they are here, and how far away is it?**
+   - A screenshot measurement stands on its own; re-checking against code confirms code claims and leaves screen findings in place.
+   - Done when: every element has its four answers, and the last two questions are answered.
 
-4. **Diff.** List every place the real screen departs from the blind design: layout, position, size, behaviour, chrome.
-   - Measure sizes from the screenshot's pixels and write them as a share of the screen.
-   - Each departure needs a reason that serves the app, one the user would agree with. A departure without one is an issue.
-   - Tag each issue **slop** (it looks done but breaks the pattern or plain logic) or **bolt** (it was added only because it was asked for, and nothing around it changed to make room). A slop find widens the search: check its neighbours, the packages and the app's other screens for more.
-   - Check every element against each hard rule below.
-   - Done when: every departure has a reason or is an issue, and every hard rule has a pass or the elements that break it.
+4. **Build from what exists**
+   - **Which patterns in the app can be copied, adapted, or improved?** Find the reference screen, the one that already does the closest job well; open its code and write how its header, content area and input behave. Does this page rebuild something the app already has, or borrow something that was not built for this job?
+   - **What do the app's UI packages offer for this?** List the packages from its manifest and check each one's current docs (`llms.txt` or docs site, never memory).
+   - **Revamp, refactor, or add?** And which other parts of the app use this, and would they benefit?
+   - Done when: every question has a written answer, with file paths and doc links.
 
-5. **Redesign.** Rebuild each zone that holds an issue to the blind design. Patching it in place keeps the frame you are escaping.
-   - Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern. A new build comes last, with the reason the others have none.
-   - For each element, write what the user sees, its size and position, its source (file path or doc link), and what it replaces. Then list everything deleted.
-   - Done when: the spec can be built without asking a single question.
-
-6. **Recheck.** Run every proposed change back through steps 4 and 5 as if a stranger made it. Where a change adds something and a removal would do the job, take the removal.
-   - Done when: every change passes the diff and the hard rules.
+5. **Redesign and recheck**
+   - **How does it become easier to use?** Rebuild each zone that holds an issue to the blind design; patching it in place keeps the frame you are escaping. Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern; a new build comes last, with the reason the others have none. For each element, write what the user sees, its size and position, its source (file path or doc link), and what it replaces; then list everything deleted.
+   - **Does every change pass?** Check each one against the hard rules and Saud's design opinions as if a stranger made it. Where a change adds something and a removal would do the job, take the removal.
+   - Done when: the redesign can be built without asking a single question, and every change passes.
 
 ## The review you present
 
-Every review, and every revision of one, carries all five parts:
+Every review, and every revision of one, carries three parts:
 
 1. The purpose line with its quoted source, and the loss.
-2. The blind design, with the reference screen's shell and the parts list.
-3. The issues, ranked: what breaks the purpose first, each hard-rule break and each slop or bolt find as its own item, polish last or dropped.
-4. The redesign spec, with everything deleted.
-5. The evidence: what you saw, and what is missing.
+2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted.
+3. The issues behind it, ranked: what breaks the purpose first, each hard-rule break and each slop or bolt find as its own item, polish last or dropped.
 
 ## Saud's design opinions
 
@@ -74,7 +77,7 @@ These hold on every screen in every app.
 2. **Hints differ from entry.** Labels, placeholders and hints differ from the text the user types in colour, and in size or weight.
 3. **Looks match behaviour.** What looks tappable is tappable; what is tappable looks it.
 4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) supports the gestures popular apps support for it, such as hold to copy or select.
-5. **One shell.** Each shell part (header, content area, input) behaves as it does on the app's reference screen — compare the behaviour, such as whether content scrolls beneath the header or is covered by it. A page that builds its own version breaks this rule.
+5. **One shell.** Each shell part (header, content area, input) behaves as it does on the app's reference screen (step 4) — compare the behaviour, such as whether content scrolls beneath the header or is covered by it. A page that builds its own version breaks this rule.
 6. **One action, one target.** Every action names exactly what it acts on. Actions on content are a gesture on the content itself (tap or hold the item), never a button beside it, shared or per item.
 
 ## Conduct

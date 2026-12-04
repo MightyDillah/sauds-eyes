@@ -6,28 +6,53 @@ An agent cannot see a screen or feel what using it is like, and it sounds equall
 
 ## What it makes the agent do
 
-An agent anchors on the existing screen and patches it. Saud's Eyes gives it a designer's order instead: picture the right screen first, then compare.
+An agent anchors on the existing screen and patches it. Saud's Eyes guides it with the questions a designer asks instead, answered in writing:
 
-1. **Purpose**: what the feature is for, quoting the user or a doc about that feature (no source means asking first), and what the user loses today.
-2. **Blind design**: before seeing the screen, describe what popular apps in the category would build, zone by zone and state by state, with the app's own reference screen as the shell and the parts its packages offer.
-3. **Look**: the real screen in every state and transition, screenshots before code. Missing evidence means stopping to ask.
-4. **Diff**: every departure from the blind design needs a reason that serves the app, or it is an issue, tagged slop or bolt.
-5. **Redesign**: rebuild each zone with an issue from the app's parts, its packages, then the popular pattern, specified well enough to build without questions.
-6. **Recheck**: every proposed change goes back through the diff; a removal beats an addition.
+1. **Purpose**: what this is, what the user wants (quoted, or ask first), what they lose today, and what they do right before and after it.
+2. **Blind design**: before seeing the screen, what popular apps do here, how it should behave with continued use, and how the one thing the user came for stays whole, zone by zone and state by state.
+3. **Look**: for each element, whether anyone would miss it, the space it takes, what a tap or hold does, and whether it is slop or bolt; then what is missing and what the user will want to change. No screen means stopping to render it or ask.
+4. **Build from what exists**: the app's own patterns and reference screen, its UI packages' current docs, and whether to revamp, refactor or add.
+5. **Redesign and recheck**: a redesign buildable without questions, every change checked against the hard rules and opinions.
 
 **Saud's design opinions** set the defaults (the popular pattern first, rebuild over patch, gestures on content, content never covered), and six **hard rules** hold on every screen: contrast in every state, hints differ from entry, looks match behaviour, category gestures on content, one shell, one action one target.
 
 ## Install
 
-Clone into your agent's skills folder. For Claude Code:
+**Any agent, with [skills.sh](https://skills.sh):**
+
+```sh
+npx skills add MightyDillah/sauds-eyes
+```
+
+Add `-a <agent>` to choose the agent and `-g` to install for your user rather than the current project.
+
+**Claude Code:**
 
 ```sh
 git clone https://github.com/MightyDillah/sauds-eyes.git ~/.claude/skills/sauds-eyes
 ```
 
-Claude Code loads it on its own for UI work and critiques; type `/sauds-eyes` to load it on demand. Other agents: point them at `SKILL.md`.
+Claude Code loads it on its own for UI work and critiques; type `/sauds-eyes` to load it on demand.
+
+**Codex CLI:**
+
+```sh
+npx skills add MightyDillah/sauds-eyes -a codex -g -y
+```
+
+or clone it into Codex's user skills folder:
+
+```sh
+git clone https://github.com/MightyDillah/sauds-eyes.git ~/.agents/skills/sauds-eyes
+```
+
+Codex picks it up on its own; type `$sauds-eyes` to load it on demand.
+
+Other agents: point them at `SKILL.md`.
 
 ## Updating
+
+Pull in the folder you installed to, for example:
 
 ```sh
 git -C ~/.claude/skills/sauds-eyes pull
