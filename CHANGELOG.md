@@ -2,6 +2,14 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.7 — 2026-12-04
+
+- Shell: the header's title is questioned; a fixed label on a page whose content changes gives its slot to what is live, or stays empty.
+- Hard rule 3: everything that looks tappable has an ideal destination; make it go there, or stop it looking tappable.
+- The review: a zone being replaced is one issue, named against the established pattern that replaces it; defects inside it are left out.
+- Recheck: a control the platform already provides (keyboard, system menus, share sheet) is not added again.
+- README: Look summary matches the code-first evidence order.
+
 ## 1.2.6 — 2026-12-04
 
 - Look reads behaviour, layout, sizes, keyboard handling and scrolling from the code; screenshots cover only what code cannot show or what the user flags.

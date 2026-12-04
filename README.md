@@ -10,11 +10,11 @@ An agent anchors on the existing screen and patches it. Saud's Eyes guides it wi
 
 1. **Purpose**: what this is, what the user wants (quoted, or ask first), what they lose today, and what they do right before and after it.
 2. **Blind design**: before seeing the screen, what popular apps do here, how it should behave with continued use, and how the one thing the user came for stays whole, zone by zone and state by state.
-3. **Look**: for each element, whether anyone would miss it, the space it takes, what a tap or hold does, and whether it is slop or bolt; then what is missing and what the user will want to change. No screen means stopping to render it or ask.
+3. **Look**: for each element, whether anyone would miss it, the space it takes, what a tap or hold does, and whether it is slop or bolt; then what is missing and what the user will want to change. Behaviour, layout and sizes come from the code; screenshots cover what code cannot show.
 4. **Build from what exists**: the app's standard shell (every header and input variant, the best one and why), its other patterns, its UI packages' current docs, whether to revamp, refactor or add, and every other screen that would benefit.
 5. **Redesign and recheck**: a redesign buildable without questions, every change checked against the hard rules and opinions.
 
-**Saud's design opinions** set the defaults (the popular pattern first, rebuild over patch, gestures on content, content never covered), and eight **hard rules** hold on every screen: contrast in every state, text differs from entry, looks match behaviour, category gestures on content, one shell, one action one target, the keyboard covers nothing, an input is one standard part.
+**Saud's design opinions** set the defaults (the popular pattern first, rebuild over patch, gestures on content, content never covered), and eight **hard rules** hold on every screen: contrast in every state, text differs from entry, everything tappable has an ideal destination, category gestures on content, one shell, one action one target, the keyboard covers nothing, an input is one standard part.
 
 ## Install
 

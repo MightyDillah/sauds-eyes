@@ -39,7 +39,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - Done when: the first question is answered for every state and transition, every element has its four answers, and the last two questions are answered.
 
 4. **Build from what exists**
-   - **What is the app's standard shell?** From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell, so compare the props each screen passes. Pick the best-designed one and write why it is built that way (for example: transparent and collapsing, so long content is never covered). Flag every variant without its own reason. Then: does this screen's content match the standard's reason? If two variants both have reasons, ask.
+   - **What is the app's standard shell?** From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell, so compare the props each screen passes. Pick the best-designed one and write why it is built that way (for example: transparent and collapsing, so long content is never covered). Flag every variant without its own reason. Then: does this screen's content match the standard's reason? If two variants both have reasons, ask. And what does the header's title tell the user on this page? A fixed label on a page whose content changes (a conversation, a result, a live state) says nothing; that slot carries what is live, such as a status or the languages, or stays empty.
    - **Which other patterns in the app can be copied, adapted, or improved?** Does this page rebuild something the app already has, or borrow something that was not built for this job?
    - **What do the app's UI packages offer for this?** List the packages from its manifest and check each one's current docs (`llms.txt` or docs site, never memory).
    - **Revamp, refactor, or add?** And which other parts of the app use this, and would they benefit?
@@ -47,7 +47,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
 
 5. **Redesign and recheck**
    - **How does it become easier to use?** Rebuild each zone that holds an issue to the blind design; patching it in place keeps the frame you are escaping. Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern; a new build comes last, with the reason the others have none. For each element, write what the user sees, its size and position, its source (file path or doc link), and what it replaces; then list everything deleted.
-   - **Does every change pass?** Ask the step 3 questions of every element in the redesign, then check each change against the hard rules and Saud's design opinions as if a stranger made it. Anything that looks tappable leads to its obvious target. Where a change adds something and a removal would do the job, take the removal.
+   - **Does every change pass?** Ask the step 3 questions of every element in the redesign, then check each change against the hard rules and Saud's design opinions as if a stranger made it. Before adding a control, check whether the platform already provides it (the keyboard, system menus, the share sheet); a control that duplicates a system feature is slop. Where a change adds something and a removal would do the job, take the removal.
    - Done when: the redesign can be built without asking a single question, and every change passes.
 
 ## The review you present
@@ -56,7 +56,7 @@ Every review, and every revision of one, carries three parts:
 
 1. The purpose line with its quoted source, and the loss.
 2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted. Then **elsewhere in the app**: each screen listed in step 4, with the same change proposed for it (the shell, hold to copy, any pattern that carries over), its file path, and labelled as a proposal.
-3. The issues behind it, ranked: what breaks the purpose first, each hard-rule break and each slop or bolt find as its own item, polish last or dropped.
+3. The issues behind it, ranked: what breaks the purpose first, each hard-rule break and each slop or bolt find as its own item, polish last or dropped. A zone being replaced is one issue: what it is, why it is wrong as a whole, and which established app's pattern replaces it. Defects inside a replaced zone are left out; listing them treats the disaster as something to fix.
 
 ## Saud's design opinions
 
@@ -75,7 +75,7 @@ These hold on every screen in every app.
 
 1. **Tappable items contrast in every state.** List every state of every tappable item (rest, pressed, selected, disabled) with its colour against the background behind it. Each state is distinct from the others and from the background; no state ever takes the background's colour.
 2. **Hints differ from entry.** Every piece of text that is not the user's own (headings, labels, placeholders, hints) differs from the text the user types in colour, and in size or weight.
-3. **Looks match behaviour.** What looks tappable is tappable; what is tappable looks it.
+3. **Everything that looks tappable has an ideal destination.** For each element that looks like a button (pills, header items, cards, chips), write what the user would expect it to do and where it should take them, ideally. Then make it do exactly that, or make it stop looking tappable. What is tappable also looks tappable.
 4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) supports the gestures popular apps support for it, such as hold to copy or select.
 5. **One shell.** The app has one standard shell: its best-designed header and input (step 4). Every screen uses it unless the screen's content gives a reason it does not fit. A variant without that reason is slop, wherever it appears in the app. A new screen copies the standard shell and never writes its own. When the standard is unclear, ask the user.
 6. **One action, one target.** Every action names exactly what it acts on. Actions on content are a gesture on the content itself (tap or hold the item), never a button beside it, shared or per item.
