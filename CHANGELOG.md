@@ -2,6 +2,14 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.3 — 2026-12-04
+
+- Rebuilt around anchoring: a blind design of what popular apps would build comes before looking at the screen, and the review is a diff against it.
+- Steps: Purpose → Blind design → Look (screenshots before code, stop on missing evidence) → Diff (slop and bolt tags) → Redesign (buildable spec, deletions listed) → Recheck (every change rechecked; removal beats addition).
+- New "Saud's design opinions" section.
+- Hard rules: every state of every tappable item listed; one shell compares behaviour; actions on content are gestures, never buttons.
+- Walk, elements and space tables and the separate alerts loop folded into the blind design and the diff; the review you present has five parts.
+
 ## 1.2.2 — 2026-12-04
 
 - Restructured into Understand → Gather → Look → Alerts → Fix and rank; every rule lives in one place.
