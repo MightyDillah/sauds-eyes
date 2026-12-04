@@ -2,6 +2,12 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.5 — 2026-12-04
+
+- One shell is now a hard rule with teeth: the app has one standard shell, its best-designed header and input; a variant without a content reason is slop anywhere in the app; new screens copy it; ask when unclear.
+- Step 4 finds the standard shell from code: every header and input variant, the best one and why, variants flagged, and a fit test for this screen.
+- Step 4 lists every other screen that would benefit (shell variants, patterns such as hold to copy), and the review proposes the change for each under "elsewhere in the app".
+
 ## 1.2.4 — 2026-12-04
 
 - The steps are now guiding questions answered in writing: Purpose → Blind design → Look → Build from what exists → Redesign and recheck.

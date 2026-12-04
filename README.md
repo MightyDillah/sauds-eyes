@@ -11,7 +11,7 @@ An agent anchors on the existing screen and patches it. Saud's Eyes guides it wi
 1. **Purpose**: what this is, what the user wants (quoted, or ask first), what they lose today, and what they do right before and after it.
 2. **Blind design**: before seeing the screen, what popular apps do here, how it should behave with continued use, and how the one thing the user came for stays whole, zone by zone and state by state.
 3. **Look**: for each element, whether anyone would miss it, the space it takes, what a tap or hold does, and whether it is slop or bolt; then what is missing and what the user will want to change. No screen means stopping to render it or ask.
-4. **Build from what exists**: the app's own patterns and reference screen, its UI packages' current docs, and whether to revamp, refactor or add.
+4. **Build from what exists**: the app's standard shell (every header and input variant, the best one and why), its other patterns, its UI packages' current docs, whether to revamp, refactor or add, and every other screen that would benefit.
 5. **Redesign and recheck**: a redesign buildable without questions, every change checked against the hard rules and opinions.
 
 **Saud's design opinions** set the defaults (the popular pattern first, rebuild over patch, gestures on content, content never covered), and six **hard rules** hold on every screen: contrast in every state, hints differ from entry, looks match behaviour, category gestures on content, one shell, one action one target.

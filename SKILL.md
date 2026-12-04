@@ -40,10 +40,11 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - Done when: every element has its four answers, and the last two questions are answered.
 
 4. **Build from what exists**
-   - **Which patterns in the app can be copied, adapted, or improved?** Find the reference screen, the one that already does the closest job well; open its code and write how its header, content area and input behave. Does this page rebuild something the app already has, or borrow something that was not built for this job?
+   - **What is the app's standard shell?** From the code, list every header and input variant: its component, its props, and the screens that use it. Pick the best-designed one and write why it is built that way (for example: transparent and collapsing, so long content is never covered). Flag every variant without its own reason. Then: does this screen's content match the standard's reason? If two variants both have reasons, ask.
+   - **Which other patterns in the app can be copied, adapted, or improved?** Does this page rebuild something the app already has, or borrow something that was not built for this job?
    - **What do the app's UI packages offer for this?** List the packages from its manifest and check each one's current docs (`llms.txt` or docs site, never memory).
    - **Revamp, refactor, or add?** And which other parts of the app use this, and would they benefit?
-   - Done when: every question has a written answer, with file paths and doc links.
+   - Done when: every question has a written answer with file paths and doc links, and every screen that would benefit (a shell variant, or a pattern such as hold to copy) is listed with its file path.
 
 5. **Redesign and recheck**
    - **How does it become easier to use?** Rebuild each zone that holds an issue to the blind design; patching it in place keeps the frame you are escaping. Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern; a new build comes last, with the reason the others have none. For each element, write what the user sees, its size and position, its source (file path or doc link), and what it replaces; then list everything deleted.
@@ -55,7 +56,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
 Every review, and every revision of one, carries three parts:
 
 1. The purpose line with its quoted source, and the loss.
-2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted.
+2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted. Then **elsewhere in the app**: each screen listed in step 4, with the same change proposed for it (the shell, hold to copy, any pattern that carries over), its file path, and labelled as a proposal.
 3. The issues behind it, ranked: what breaks the purpose first, each hard-rule break and each slop or bolt find as its own item, polish last or dropped.
 
 ## Saud's design opinions
@@ -77,7 +78,7 @@ These hold on every screen in every app.
 2. **Hints differ from entry.** Labels, placeholders and hints differ from the text the user types in colour, and in size or weight.
 3. **Looks match behaviour.** What looks tappable is tappable; what is tappable looks it.
 4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) supports the gestures popular apps support for it, such as hold to copy or select.
-5. **One shell.** Each shell part (header, content area, input) behaves as it does on the app's reference screen (step 4) — compare the behaviour, such as whether content scrolls beneath the header or is covered by it. A page that builds its own version breaks this rule.
+5. **One shell.** The app has one standard shell: its best-designed header and input (step 4). Every screen uses it unless the screen's content gives a reason it does not fit. A variant without that reason is slop, wherever it appears in the app. A new screen copies the standard shell and never writes its own. When the standard is unclear, ask the user.
 6. **One action, one target.** Every action names exactly what it acts on. Actions on content are a gesture on the content itself (tap or hold the item), never a button beside it, shared or per item.
 
 ## Conduct
