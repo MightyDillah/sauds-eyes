@@ -31,7 +31,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - **Is the one thing the user came for whole in every state and transition?** Answer from the code that drives each one: scroll calls, keyboard handling, layout. A new result shown from its end, or text slid under the input, fails.
    - **What are the elements on the page?** For each, header and title included:
      - Would anyone miss it?
-     - How much space does it take (heights, padding and insets from the code), and does what it tells the user earn that? Measure the gaps too (input to keyboard, around controls), and each control's size against the platform's guidelines.
+     - How much space does it take (heights, padding and insets from the code)? Anything over 10% of the screen, other than the content the user came for, says why it deserves that much and how popular apps of this kind size the same thing. Measure the gaps too (input to keyboard, around controls), and each control's size against the platform's guidelines.
      - What happens when it is tapped or held, and does it look like it does that?
      - Does it look done but break the pattern (**slop**), or exist only because it was asked for (**bolt**)? A slop find widens the search: check its neighbours, they were built the same way.
    - **What should be here that isn't?**
@@ -39,11 +39,13 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - Done when: the first question is answered for every state and transition, every element has its four answers, and the last two questions are answered.
 
 4. **Build from what exists**
-   - **What is the app's standard shell?** From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell, so compare the props each screen passes. Pick the best-designed one and write why it is built that way (for example: transparent and collapsing, so long content is never covered). Flag every variant without its own reason. Then: does this screen's content match the standard's reason? If two variants both have reasons, ask. And what does the header's title tell the user on this page? A fixed label on a page whose content changes (a conversation, a result, a live state) says nothing; that slot carries what is live, such as a status or the languages, or stays empty.
+   - **What is this a sibling of, and what is the app's standard shell?**
+     - Find the existing feature that is the same kind of thing in another mode. Write down its whole life: how it starts, its empty state, its title (a fixed label on a page whose content changes says nothing), how settings are changed, how it is saved, listed and reopened. This screen inherits each one.
+     - From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell. Pick the best-designed one, write why it is built that way (for example: transparent and collapsing, so long content is never covered), and flag every variant without its own reason. If two variants both have reasons, ask.
    - **Which other patterns in the app can be copied, adapted, or improved?** Does this page rebuild something the app already has, or borrow something that was not built for this job?
    - **What do the app's UI packages offer for this?** List the packages from its manifest and check each one's current docs (`llms.txt` or docs site, never memory).
    - **Revamp, refactor, or add?** And which other parts of the app use this, and would they benefit?
-   - Done when: every question has a written answer with file paths and doc links, and every screen that would benefit (a shell variant, or a pattern such as hold to copy) is listed with its file path.
+   - Done when: every question has a written answer with file paths and doc links, and every screen that would benefit (a shell variant, or a pattern such as hold to copy) is listed with its file path, and the sibling's life is written, with this screen's departures from it.
 
 5. **Redesign and recheck**
    - **How does it become easier to use?** Rebuild each zone that holds an issue to the blind design; patching it in place keeps the frame you are escaping. Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern; a new build comes last, with the reason the others have none. For each element, write what the user sees, its size and position, its source (file path or doc link), and what it replaces; then list everything deleted.
@@ -56,7 +58,7 @@ Every review, and every revision of one, carries three parts:
 
 1. The purpose line with its quoted source, and the loss.
 2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted. Then **elsewhere in the app**: each screen listed in step 4, with the same change proposed for it (the shell, hold to copy, any pattern that carries over), its file path, and labelled as a proposal.
-3. The issues behind it, ranked: what breaks the purpose first, each hard-rule break and each slop or bolt find as its own item, polish last or dropped. A zone being replaced is one issue: what it is, why it is wrong as a whole, and which established app's pattern replaces it. Defects inside a replaced zone are left out; listing them treats the disaster as something to fix.
+3. The issues behind it, ranked. A zone being replaced is one issue: what it is, why it is wrong as a whole, and which established pattern (the sibling's or a popular app's) replaces it. Every defect and hard-rule break inside it belongs to that one issue. Then each remaining hard-rule break and slop or bolt find as its own item, what breaks the purpose first, polish last or dropped.
 
 ## Saud's design opinions
 
@@ -76,9 +78,9 @@ These hold on every screen in every app.
 1. **Tappable items contrast in every state.** List every state of every tappable item (rest, pressed, selected, disabled) with its colour against the background behind it. Each state is distinct from the others and from the background; no state ever takes the background's colour.
 2. **Hints differ from entry.** Every piece of text that is not the user's own (headings, labels, placeholders, hints) differs from the text the user types in colour, and in size or weight.
 3. **Everything that looks tappable has an ideal destination.** For each element that looks like a button (pills, header items, cards, chips), write what the user would expect it to do and where it should take them, ideally. Then make it do exactly that, or make it stop looking tappable. What is tappable also looks tappable.
-4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) supports the gestures popular apps support for it, such as hold to copy or select.
-5. **One shell.** The app has one standard shell: its best-designed header and input (step 4). Every screen uses it unless the screen's content gives a reason it does not fit. A variant without that reason is slop, wherever it appears in the app. A new screen copies the standard shell and never writes its own. When the standard is unclear, ask the user.
-6. **One action, one target.** Every action names exactly what it acts on. Actions on content are a gesture on the content itself (tap or hold the item), never a button beside it, shared or per item.
+4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) copies on tap with a visible confirmation, and a hold opens a menu for more (select, share).
+5. **One family.** Sibling features share one design: the app's standard shell (its best-designed header and input), empty state, title style, settings sheet, and how items are saved and listed (step 4). A screen uses its sibling's version unless its content gives a reason it does not fit. A variant without that reason is slop, wherever it appears in the app. A new screen copies the family and never writes its own. When the standard is unclear, ask the user.
+6. **One action, one target.** Every action names exactly what it acts on. Actions on content are a gesture on the content itself (see rule 4), never a button beside it, shared or per item.
 7. **The keyboard covers nothing.** The keyboard never covers content, controls or the field being typed in. The focused field is always visible and clearly marked as where you are typing. How the screen moves with the keyboard follows the best-established app for that kind of screen — WhatsApp, for example, gets it right for chat, lists and form filling. Check it in the code: the keyboard handling used, its offsets, and the padding left while the keyboard is up.
 8. **An input is one standard part.** An input is judged as one unit against the established pattern for that kind of screen, and built from the platform's or a package's component. An input assembled by hand from loose parts is slop as a whole, and it is replaced, not tuned.
 

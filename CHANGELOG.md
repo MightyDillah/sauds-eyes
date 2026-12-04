@@ -2,6 +2,15 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.8 — 2026-12-04
+
+- Step 3: anything over 10% of the screen, other than the content, says why and how popular apps size the same thing.
+- Step 4: the shell question becomes the family question: find the sibling feature and write its whole life (start, empty state, title, settings, saving, listing, reopening); this screen inherits each part.
+- Review: a replaced zone is one issue, and every defect and hard-rule break inside it belongs to it.
+- Hard rule 4: reusable content copies on tap with a confirmation; a hold opens a menu for more.
+- Hard rule 5: one shell becomes one family: sibling features share shell, empty state, title style, settings sheet, saving and listing.
+- Hard rule 6 points to rule 4 for the gesture.
+
 ## 1.2.7 — 2026-12-04
 
 - Shell: the header's title is questioned; a fixed label on a page whose content changes gives its slot to what is live, or stays empty.
