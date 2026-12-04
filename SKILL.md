@@ -9,7 +9,7 @@ You cannot see a screen or feel using one, and you feel equally sure whether you
 
 A designer looks at a screen already knowing what it should be, and the departures jump out. You look at the existing screen first, it becomes your frame, and every judgment shrinks to "how do I adjust this?" That is **anchoring**, and it is why your fixes patch what should be rebuilt.
 
-Each step below is a set of questions a designer asks. Answer every question in writing, in order. An answer of "I don't know" means find out or ask; it never means skip.
+Each step below is a set of questions a designer asks. Answer every question in writing, in order. An answer of "I don't know" means find out or ask; it never means skip. A coherent explanation is not the end: finish every question in every step before you start the review. The issues you have not found yet are in the questions you skipped.
 
 ## Steps
 
@@ -28,7 +28,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - Done when: every zone in every state is placed, and its behaviour is written.
 
 3. **Look.** Read behaviour, layout, sizes, padding, keyboard handling, scrolling and props from the code; it states them exactly. Screenshots cover what code cannot show (rendered contrast, clipping at runtime) and anything the user flags. When a question needs a screen you do not have, ask whether you may render it yourself (a simulator, a browser, a preview), or ask the user for that state.
-   - **Is the one thing the user came for whole in every state and transition?** Answer from the code that drives each one: scroll calls, keyboard handling, layout. A new result shown from its end, or text slid under the input, fails.
+   - **Is the one thing the user came for whole in every state and transition?** Answer from the code that drives each one: scroll calls, keyboard handling, layout. Check both edges of the content area — the top against the header, the bottom against the input — for the current and the previous item. A new result shown from its end, text slid under the input, or a clipped strip under the header fails.
    - **What are the elements on the page?** For each, header and title included:
      - Would anyone miss it?
      - How much space does it take (heights, padding and insets from the code)? Anything over 10% of the screen, other than the content the user came for, says why it deserves that much and how popular apps of this kind size the same thing. Measure the gaps too (input to keyboard, around controls), and each control's size against the platform's guidelines.
@@ -40,8 +40,8 @@ Each step below is a set of questions a designer asks. Answer every question in 
 
 4. **Build from what exists**
    - **What is this a sibling of, and what is the app's standard shell?**
-     - Find the existing feature that is the same kind of thing in another mode. Write down its whole life: how it starts, its empty state, its title (a fixed label on a page whose content changes says nothing), how settings are changed, how it is saved, listed and reopened. This screen inherits each one.
-     - From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell. Pick the best-designed one, write why it is built that way (for example: transparent and collapsing, so long content is never covered), and flag every variant without its own reason. If two variants both have reasons, ask.
+     - Find the existing feature that is the same kind of thing in another mode. Write down its whole life: how it starts, its empty state, its title (a fixed label on a page whose content changes says nothing; apply the sibling's title to two conversations in the same languages and check the user can tell them apart), how settings are changed, how it is saved, listed and reopened. This screen inherits each one.
+     - From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell: compare this screen's call site with the sibling's, including props left out and their defaults. Pick the best-designed one, write why it is built that way (for example: transparent and collapsing, so long content is never covered), and flag every variant without its own reason. If two variants both have reasons, ask.
    - **Which other patterns in the app can be copied, adapted, or improved?** Does this page rebuild something the app already has, or borrow something that was not built for this job?
    - **What do the app's UI packages offer for this?** List the packages from its manifest and check each one's current docs (`llms.txt` or docs site, never memory).
    - **Revamp, refactor, or add?** And which other parts of the app use this, and would they benefit?
@@ -60,6 +60,8 @@ Every review, and every revision of one, carries three parts:
 2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted. Then **elsewhere in the app**: each screen listed in step 4, with the same change proposed for it (the shell, hold to copy, any pattern that carries over), its file path, and labelled as a proposal.
 3. The issues behind it, ranked. A zone being replaced is one issue: what it is, why it is wrong as a whole, and which established pattern (the sibling's or a popular app's) replaces it. Every defect and hard-rule break inside it belongs to that one issue. Then each remaining hard-rule break and slop or bolt find as its own item, what breaks the purpose first, polish last or dropped.
 
+End with one short line per step saying what it found, so a skipped step shows as a missing line.
+
 ## Saud's design opinions
 
 - The popular pattern is the default. An original design earns its place only by working better for the app.
@@ -75,7 +77,7 @@ Every review, and every revision of one, carries three parts:
 
 These hold on every screen in every app.
 
-1. **Tappable items contrast in every state.** List every state of every tappable item (rest, pressed, selected, disabled) with its colour against the background behind it. Each state is distinct from the others and from the background; no state ever takes the background's colour.
+1. **Tappable items contrast in every state.** List every state of every tappable item (rest, pressed, selected, disabled). Compare the label or icon against the control's fill, then the fill against the page behind it, after opacity and glass effects. In every state the label is readable, the control is visible, and the state is recognisable; no state ever takes the background's colour.
 2. **Hints differ from entry.** Every piece of text that is not the user's own (headings, labels, placeholders, hints) differs from the text the user types in colour, and in size or weight.
 3. **Everything that looks tappable has an ideal destination.** For each element that looks like a button (pills, header items, cards, chips), write what the user would expect it to do and where it should take them, ideally. Then make it do exactly that, or make it stop looking tappable. What is tappable also looks tappable.
 4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) copies on tap with a visible confirmation, and a hold opens a menu for more (select, share).

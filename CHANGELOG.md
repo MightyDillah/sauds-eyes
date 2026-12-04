@@ -2,6 +2,14 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.9 — 2026-12-04
+
+- Intro: a coherent explanation is not the end; every question in every step is finished before the review starts.
+- Step 3: both edges of the content area are checked, the top against the header and the bottom against the input, for the current and previous item.
+- Step 4: the sibling's title is tested on two conversations in the same languages; the shell comparison includes props left out and their defaults.
+- Hard rule 1: label against fill, then fill against page, after opacity and glass effects.
+- The review ends with one short line per step, so a skipped step shows.
+
 ## 1.2.8 — 2026-12-04
 
 - Step 3: anything over 10% of the screen, other than the content, says why and how popular apps size the same thing.
