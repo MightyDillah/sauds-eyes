@@ -2,6 +2,14 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.10 — 2026-12-04
+
+- Step 4: the title follows the sibling's mechanism (where it is generated, where it is shown).
+- Step 5: where the sibling handles a part, copy it exactly; the blind design fills only what the sibling lacks.
+- Step 5: every redesigned element names its component (platform or package with a doc link, or the app file it reuses); a zone without one is a hand build.
+- Step 5: a verb in the purpose (paste, share, copy) is a job the platform usually already does, not a button to add.
+- Step 5 done when: every added element is listed with why the platform or a removal cannot do its job.
+
 ## 1.2.9 — 2026-12-04
 
 - Intro: a coherent explanation is not the end; every question in every step is finished before the review starts.
