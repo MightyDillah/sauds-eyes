@@ -14,7 +14,7 @@ An agent anchors on the existing screen and patches it. Saud's Eyes guides it wi
 4. **Build from what exists**: the app's standard shell (every header and input variant, the best one and why), its other patterns, its UI packages' current docs, whether to revamp, refactor or add, and every other screen that would benefit.
 5. **Redesign and recheck**: a redesign buildable without questions, every change checked against the hard rules and opinions.
 
-**Saud's design opinions** set the defaults (the popular pattern first, rebuild over patch, gestures on content, content never covered), and six **hard rules** hold on every screen: contrast in every state, hints differ from entry, looks match behaviour, category gestures on content, one shell, one action one target.
+**Saud's design opinions** set the defaults (the popular pattern first, rebuild over patch, gestures on content, content never covered), and eight **hard rules** hold on every screen: contrast in every state, text differs from entry, looks match behaviour, category gestures on content, one shell, one action one target, the keyboard covers nothing, an input is one standard part.
 
 ## Install
 

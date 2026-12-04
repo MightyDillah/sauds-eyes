@@ -2,6 +2,16 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.6 — 2026-12-04
+
+- Look reads behaviour, layout, sizes, keyboard handling and scrolling from the code; screenshots cover only what code cannot show or what the user flags.
+- Look opens with the purpose put to the real screen: is the one thing the user came for whole in every state and transition, answered from the code that drives each one.
+- Gaps and control sizes against platform guidelines restored in Look.
+- Step 4: the same component with different props is a different shell.
+- Recheck asks the Look questions of every redesigned element; anything that looks tappable leads to its obvious target.
+- Hard rules: rule 2 covers every piece of text that is not the user's; new rule 7, the keyboard covers nothing; new rule 8, an input is one standard part.
+- Conduct: verify every code claim by reading the file; leave out what you did not do when asked not to.
+
 ## 1.2.5 — 2026-12-04
 
 - One shell is now a hard rule with teeth: the app has one standard shell, its best-designed header and input; a variant without a content reason is slop anywhere in the app; new screens copy it; ask when unclear.

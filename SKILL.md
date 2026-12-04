@@ -27,20 +27,19 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - Answer zone by zone (top bar, content, input, the area above the keyboard) and state by state (empty, typing, result, the next action), with what a tap and a hold do on each piece of content.
    - Done when: every zone in every state is placed, and its behaviour is written.
 
-3. **Look.** Screenshots first, code after, so the code cannot explain away what the screen shows.
-   - With no screen in hand, stop: ask whether you may render it yourself (a simulator, a browser, a preview), or ask the user for each state when that is easier. Transitions (the keyboard opening, a result arriving, scrolling) need a recording or a frame sequence. Continue once you have it.
+3. **Look.** Read behaviour, layout, sizes, padding, keyboard handling, scrolling and props from the code; it states them exactly. Screenshots cover what code cannot show (rendered contrast, clipping at runtime) and anything the user flags. When a question needs a screen you do not have, ask whether you may render it yourself (a simulator, a browser, a preview), or ask the user for that state.
+   - **Is the one thing the user came for whole in every state and transition?** Answer from the code that drives each one: scroll calls, keyboard handling, layout. A new result shown from its end, or text slid under the input, fails.
    - **What are the elements on the page?** For each, header and title included:
      - Would anyone miss it?
-     - How much of the screen does it take (its pixel height ÷ the screen's), and does what it tells the user earn that?
+     - How much space does it take (heights, padding and insets from the code), and does what it tells the user earn that? Measure the gaps too (input to keyboard, around controls), and each control's size against the platform's guidelines.
      - What happens when it is tapped or held, and does it look like it does that?
      - Does it look done but break the pattern (**slop**), or exist only because it was asked for (**bolt**)? A slop find widens the search: check its neighbours, they were built the same way.
    - **What should be here that isn't?**
    - **What will the user want to change while they are here, and how far away is it?**
-   - A screenshot measurement stands on its own; re-checking against code confirms code claims and leaves screen findings in place.
-   - Done when: every element has its four answers, and the last two questions are answered.
+   - Done when: the first question is answered for every state and transition, every element has its four answers, and the last two questions are answered.
 
 4. **Build from what exists**
-   - **What is the app's standard shell?** From the code, list every header and input variant: its component, its props, and the screens that use it. Pick the best-designed one and write why it is built that way (for example: transparent and collapsing, so long content is never covered). Flag every variant without its own reason. Then: does this screen's content match the standard's reason? If two variants both have reasons, ask.
+   - **What is the app's standard shell?** From the code, list every header and input variant: its component, its props, and the screens that use it. The same component with different props is a different shell, so compare the props each screen passes. Pick the best-designed one and write why it is built that way (for example: transparent and collapsing, so long content is never covered). Flag every variant without its own reason. Then: does this screen's content match the standard's reason? If two variants both have reasons, ask.
    - **Which other patterns in the app can be copied, adapted, or improved?** Does this page rebuild something the app already has, or borrow something that was not built for this job?
    - **What do the app's UI packages offer for this?** List the packages from its manifest and check each one's current docs (`llms.txt` or docs site, never memory).
    - **Revamp, refactor, or add?** And which other parts of the app use this, and would they benefit?
@@ -48,7 +47,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
 
 5. **Redesign and recheck**
    - **How does it become easier to use?** Rebuild each zone that holds an issue to the blind design; patching it in place keeps the frame you are escaping. Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern; a new build comes last, with the reason the others have none. For each element, write what the user sees, its size and position, its source (file path or doc link), and what it replaces; then list everything deleted.
-   - **Does every change pass?** Check each one against the hard rules and Saud's design opinions as if a stranger made it. Where a change adds something and a removal would do the job, take the removal.
+   - **Does every change pass?** Ask the step 3 questions of every element in the redesign, then check each change against the hard rules and Saud's design opinions as if a stranger made it. Anything that looks tappable leads to its obvious target. Where a change adds something and a removal would do the job, take the removal.
    - Done when: the redesign can be built without asking a single question, and every change passes.
 
 ## The review you present
@@ -75,13 +74,17 @@ Every review, and every revision of one, carries three parts:
 These hold on every screen in every app.
 
 1. **Tappable items contrast in every state.** List every state of every tappable item (rest, pressed, selected, disabled) with its colour against the background behind it. Each state is distinct from the others and from the background; no state ever takes the background's colour.
-2. **Hints differ from entry.** Labels, placeholders and hints differ from the text the user types in colour, and in size or weight.
+2. **Hints differ from entry.** Every piece of text that is not the user's own (headings, labels, placeholders, hints) differs from the text the user types in colour, and in size or weight.
 3. **Looks match behaviour.** What looks tappable is tappable; what is tappable looks it.
 4. **Content works the way the category's apps work.** Content the user may want to reuse (a message, a result, a number, a link) supports the gestures popular apps support for it, such as hold to copy or select.
 5. **One shell.** The app has one standard shell: its best-designed header and input (step 4). Every screen uses it unless the screen's content gives a reason it does not fit. A variant without that reason is slop, wherever it appears in the app. A new screen copies the standard shell and never writes its own. When the standard is unclear, ask the user.
 6. **One action, one target.** Every action names exactly what it acts on. Actions on content are a gesture on the content itself (tap or hold the item), never a button beside it, shared or per item.
+7. **The keyboard covers nothing.** The keyboard never covers content, controls or the field being typed in. The focused field is always visible and clearly marked as where you are typing. How the screen moves with the keyboard follows the best-established app for that kind of screen — WhatsApp, for example, gets it right for chat, lists and form filling. Check it in the code: the keyboard handling used, its offsets, and the padding left while the keyboard is up.
+8. **An input is one standard part.** An input is judged as one unit against the established pattern for that kind of screen, and built from the platform's or a package's component. An input assembled by hand from loose parts is slop as a whole, and it is replaced, not tuned.
 
 ## Conduct
 
 - When the user rejects an answer, ask what you are missing. Your next message is a question.
 - Work every step from the purpose. The user's last point is input to step 1, never your finding restated.
+- Before presenting, check every claim about code against the file, read in this session. A hedge such as "probably", "unless" or "should" means go read it, then state the answer.
+- Report what you found and did. Leave out what you did not do when the user asked you not to.
