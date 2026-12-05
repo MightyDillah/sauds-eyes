@@ -2,6 +2,12 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.12 — 2026-12-05
+
+- Hard rule 8 becomes "Built from what ships": no hand-assembled parts; present packages build what they cover, from their current docs and ready-made presets, with the user's go before writing. Names react-native-reanimated, react-native-gesture-handler, and @shopify/react-native-skia (suggested only when it simplifies).
+- Step 4 lists packages with installed versions; step 5 puts a new build only past hard rule 8.
+- Opinion and Conduct: the hand build is a code habit that makes slop; "small change" means few lines, never the cheapest build.
+
 ## 1.2.11 — 2026-12-05
 
 - Review: a summary of at most two lines answering every question, one heading per question the user asked, then next best actions; the review ends on the actions.
