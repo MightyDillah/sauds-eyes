@@ -2,6 +2,11 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.14 — 2026-12-06
+
+- Step 3: what the user says they saw, and where, is established.
+- Step 5: the removal is taken unless the user asked to fix that element.
+
 ## 1.2.13 — 2026-12-05
 
 - Core message: the description and opening paragraph name the shortcut (a hand build or patch where the app, its packages or the platform already ship the part) as slop, beside confidence that is not evidence.
