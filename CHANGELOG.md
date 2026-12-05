@@ -2,6 +2,12 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.11 — 2026-12-05
+
+- Review: a summary of at most two lines answering every question, one heading per question the user asked, then next best actions; the review ends on the actions.
+- Review: drops the purpose line, the fixed purpose / redesign / issues layout, and the line per step.
+- Conduct: carry out a next best action only when it is small; the rest wait for the user's go.
+
 ## 1.2.10 — 2026-12-04
 
 - Step 4: the title follows the sibling's mechanism (where it is generated, where it is shown).

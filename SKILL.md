@@ -54,13 +54,9 @@ Each step below is a set of questions a designer asks. Answer every question in 
 
 ## The review you present
 
-Every review, and every revision of one, carries three parts:
-
-1. The purpose line with its quoted source, and the loss.
-2. The redesign, led by the one thing the user came to see and how the redesign keeps it whole, with everything deleted. Then **elsewhere in the app**: each screen listed in step 4, with the same change proposed for it (the shell, hold to copy, any pattern that carries over), its file path, and labelled as a proposal.
-3. The issues behind it, ranked. A zone being replaced is one issue: what it is, why it is wrong as a whole, and which established pattern (the sibling's or a popular app's) replaces it. Every defect and hard-rule break inside it belongs to that one issue. Then each remaining hard-rule break and slop or bolt find as its own item, what breaks the purpose first, polish last or dropped.
-
-End with one short line per step saying what it found, so a skipped step shows as a missing line.
+1. **Summary.** At most two lines: one verdict that answers every question the user asked. It judges the whole and does not stitch findings together.
+2. **One heading per question the user asked, in their order.** Each opens with its short answer, followed by the findings behind it. Each finding says what the user sees or loses, then where it is in the code. If the user asked no specific question, use a single heading, **Issues**, ranked.
+3. **Next best actions.** Ranked, and each one concrete enough to build. Changes to other screens are labelled as proposals. The review ends here.
 
 ## Saud's design opinions
 
@@ -91,4 +87,5 @@ These hold on every screen in every app.
 - When the user rejects an answer, ask what you are missing. Your next message is a question.
 - Work every step from the purpose. The user's last point is input to step 1, never your finding restated.
 - Before presenting, check every claim about code against the file, read in this session. A hedge such as "probably", "unless" or "should" means go read it, then state the answer.
+- Carry out a next best action only when it is a small change. The rest wait for the user's go.
 - Report what you found and did. Leave out what you did not do when the user asked you not to.
