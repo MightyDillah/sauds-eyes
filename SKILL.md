@@ -1,6 +1,6 @@
 ---
 name: sauds-eyes
-description: Saud's Eyes — UI/UX checks that stand in for sight and stop slop: hand builds and patches where the app, its packages or the platform already ship the part. Use before building or changing any screen, control, or flow, and after, before presenting it; also whenever asked why a UI is bad, broken, or infuriating, or to critique, review, or redesign one.
+description: "Saud's Eyes — UI/UX checks that stand in for sight and stop slop: hand builds and patches where the app, its packages or the platform already ship the part. Use before building or changing any screen, control, or flow, and after, before presenting it; also whenever asked why a UI is bad, broken, or infuriating, or to critique, review, or redesign one."
 ---
 
 # Saud's Eyes

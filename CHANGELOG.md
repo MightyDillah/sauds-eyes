@@ -2,6 +2,10 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.15 — 2026-12-07
+
+- Frontmatter: the description is quoted so YAML parsers accept its colon; installers had skipped the skill.
+
 ## 1.2.14 — 2026-12-06
 
 - Step 3: what the user says they saw, and where, is established.
