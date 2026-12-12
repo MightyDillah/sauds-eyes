@@ -2,6 +2,12 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.2.16 — 2026-12-13
+
+- Review the whole job behind the reported concern. Write the expected behaviour before inspection and compare it with what happens, including behaviour left unchanged.
+- Require evidence for each applicable rule and recheck the result against the original benchmark. Missing checks leave the review incomplete.
+- Report independent findings alongside the user's concerns, ranked by impact within each heading.
+
 ## 1.2.15 — 2026-12-07
 
 - Frontmatter: the description is quoted so YAML parsers accept its colon; installers had skipped the skill.

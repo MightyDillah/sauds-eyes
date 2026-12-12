@@ -9,11 +9,11 @@ You cannot see a screen or feel using one, so you build blind and reach for the 
 
 A designer looks at a screen already knowing what it should be, and the departures jump out. You look at the existing screen first, it becomes your frame, and every judgment shrinks to "how do I adjust this?" That is **anchoring**, and it is why your fixes patch what should be rebuilt.
 
-Each step below is a set of questions a designer asks. Answer every question in writing, in order. An answer of "I don't know" means find out or ask; it never means skip. A coherent explanation is not the end: finish every question in every step before you start the review. The issues you have not found yet are in the questions you skipped.
+Answer each question in writing, in order. Keep the answers as working notes for the review. For each applicable hard rule, point to the specific observation that supports the verdict. Explain any exclusion. A skipped question or missing evidence leaves the review incomplete. Find the evidence or say exactly what remains unverified.
 
 ## Steps
 
-1. **Purpose**
+1. **Purpose.** Start with the user's concern. Define the whole job this feature serves and review it even where the user reported no problem.
    - **What is this?** Name the kind of screen and app: chat, translator, form, feed, checkout.
    - **What does the user want from it?** Quote the user's words or a product doc that describes _this feature_. Code shows what a feature _does_, never what it _should_ do; an app-wide purpose (the product's mission, a general rules file) describes the app, not the feature. With no quotable source, ask "What is X for?" and stop until answered.
    - **What do they lose today?** In their terms.
@@ -21,11 +21,11 @@ Each step below is a set of questions a designer asks. Answer every question in 
    - Done when: every question has a written answer, the second with its quoted source.
 
 2. **Blind design.** Answer from what you know, before you look at this screen or its code.
-   - **Which popular apps do this job, and what do they do here?** Include what they offer that this screen lacks.
+   - **Which popular apps do this job, and what do they do here?** For each interaction, write the expected result in observable terms before inspecting the implementation.
    - **If the user keeps using it, how should it behave?** The correct pattern over time: what stacks, what clears, what stays in reach.
    - **What is the one thing the user came to see or do, and how do those apps keep it whole in every moment?**
    - Answer zone by zone (top bar, content, input, the area above the keyboard) and state by state (empty, typing, result, the next action), with what a tap and a hold do on each piece of content.
-   - Done when: every zone in every state is placed, and its behaviour is written.
+   - Done when every zone and state has a written benchmark covering the first action and what happens when the user repeats it or moves on.
 
 3. **Look.** Read behaviour, layout, sizes, padding, keyboard handling, scrolling and props from the code; it states them exactly. Screenshots cover what code cannot show (rendered contrast, clipping at runtime) and anything the user flags; what the user says they saw, and where, is established. When a question needs a screen you do not have, ask whether you may render it yourself (a simulator, a browser, a preview), or ask the user for that state.
    - **Is the one thing the user came for whole in every state and transition?** Answer from the code that drives each one: scroll calls, keyboard handling, layout. Check both edges of the content area — the top against the header, the bottom against the input — for the current and the previous item. A new result shown from its end, text slid under the input, or a clipped strip under the header fails.
@@ -36,7 +36,7 @@ Each step below is a set of questions a designer asks. Answer every question in 
      - Does it look done but break the pattern (**slop**), or exist only because it was asked for (**bolt**)? A slop find widens the search: check its neighbours, they were built the same way.
    - **What should be here that isn't?**
    - **What will the user want to change while they are here, and how far away is it?**
-   - Done when: the first question is answered for every state and transition, every element has its four answers, and the last two questions are answered.
+   - Done when all questions are answered for every relevant element, state and transition. Pair each step 2 expectation with the observed behaviour and its evidence. For each difference, identify the user benefit that justifies it or record a finding. Include behaviour inherited unchanged.
 
 4. **Build from what exists**
    - **What is this a sibling of, and what is the app's standard shell?**
@@ -50,12 +50,12 @@ Each step below is a set of questions a designer asks. Answer every question in 
 5. **Redesign and recheck**
    - **How does it become easier to use?** Rebuild each zone that holds an issue to the blind design; patching it in place keeps the frame you are escaping. Where the sibling handles a part, copy it exactly; the blind design fills only what the sibling lacks. Take parts from the app first, then its packages ("this app already uses X; its Y fits here," with the doc link), then the popular pattern; a new build comes last, only past hard rule 8, with the reason the others have none. For each element, write what the user sees, its size and position, its component (platform or package, with a doc link, or the app file it reuses; a zone without one is a hand build), and what it replaces; then list everything deleted.
    - **Does every change pass?** Ask the step 3 questions of every element in the redesign, then check each change against the hard rules and Saud's design opinions as if a stranger made it. Before adding a control, check whether the platform already provides it (the keyboard, system menus, the share sheet); a control that duplicates a system feature is slop. A verb in the purpose (paste, share, copy) is a job the platform usually already does, not a button to add. Where a change adds something and a removal would do the job, take the removal, unless the user asked to fix that element.
-   - Done when: the redesign can be built without asking a single question, every change passes, and every element the redesign adds is listed with why the platform or a removal cannot do its job.
+   - Done when the redesign is buildable without questions, every addition explains why the platform or a removal cannot do its job, and every change passes. Recheck the original benchmark against the result, including what stayed the same. Account for each finding and cite evidence for each applicable rule.
 
 ## The review you present
 
 1. **Summary.** At most two lines: one verdict that answers every question the user asked. It judges the whole and does not stitch findings together.
-2. **One heading per question the user asked, in their order.** Each opens with its short answer, followed by the findings behind it. Each finding says what the user sees or loses, then where it is in the code. If the user asked no specific question, use a single heading, **Issues**, ranked.
+2. **Findings.** Answer each question under its own heading in the user's order. Include independently discovered issues under the relevant heading or **Other issues**. With no specific questions, use **Issues**. Rank findings by user impact within each heading. Give the expected behaviour, what actually happens, the cost to the user and the evidence. Name any missing evidence that keeps the review incomplete.
 3. **Next best actions.** Ranked, and each one concrete enough to build. Changes to other screens are labelled as proposals. The review ends here.
 
 ## Saud's design opinions
