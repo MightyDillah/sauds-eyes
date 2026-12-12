@@ -2,6 +2,13 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.3.0 — 2026-12-13
+
+- Reorganise the skill around owning the design from the user's goal through independent review of the result.
+- Establish expected behaviour from mature products and follow it through repeated actions, interruptions and changes of target.
+- Consolidate overlapping checks, separate implementation guidance and retain the eight hard rules.
+- Report consequential findings with the decisions that resolve them. Keep missing evidence and product choices explicit.
+
 ## 1.2.16 — 2026-12-13
 
 - Review the whole job behind the reported concern. Write the expected behaviour before inspection and compare it with what happens, including behaviour left unchanged.
