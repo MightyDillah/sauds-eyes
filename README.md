@@ -10,7 +10,7 @@ A UI/UX skill for AI agents. Describe what you want to accomplish or what feels 
 4. **Own the solution.** Choose a coherent design, resolve routine details and identify the existing components that can deliver it. Bring genuine product trade-offs to the user with a recommendation.
 5. **Challenge the solution.** Try to expose failures in the proposed or implemented result. Check unchanged behaviour again and distinguish verified results from open questions.
 
-The review leads with the verdict, groups findings by the decisions that resolve them and ranks them by user impact. Eight hard rules preserve concrete safeguards for interaction, layout, consistency and component reuse.
+Reviews rank findings by user impact. Each finding, impact and solution gets one or two short sentences. Implementation details are available on request. Eight hard rules preserve concrete safeguards for interaction, layout, consistency and component reuse.
 
 ## Install
 

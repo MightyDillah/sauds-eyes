@@ -92,6 +92,12 @@ Before adding a control, check whether removing an obstacle or using a system fa
 
 ## The review you present
 
-- **Verdict.** Lead with what the person can accomplish and the most important obstacle or improvement. Answer the user's questions directly, in their order.
-- **Findings and decisions.** Rank by user impact, including discoveries beyond the reported symptom. Group related symptoms under the decision that resolves them. Explain what the person expects, what happens, the evidence and the chosen behaviour. Use relevant paths and reference links. Keep routine checks out of the report.
-- **What remains.** Distinguish completed work from proposals. Identify outstanding evidence, any consequential product choice and your recommendation. Rank remaining actions and label proposals for other surfaces. Omit empty sections.
+Investigate the full experience. Report each finding once, in plain language. Answer direct questions first and respect the requested number of findings. Rank multiple findings by user impact. Group related symptoms under one finding.
+
+Use one or two short sentences for each part.
+
+- **Finding** — What goes wrong and when. Flag uncertainty where it affects the conclusion.
+- **Impact** — What the person loses or has to do.
+- **Solution** — The concrete behaviour you recommend or delivered. Mention a trade-off only if it changes the decision.
+
+For one finding, these three parts are the whole review. Keep the investigation, implementation plan and edge cases available for follow-up. Include supporting details when requested or needed to substantiate a disputed claim.

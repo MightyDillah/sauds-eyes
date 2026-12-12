@@ -2,6 +2,10 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.3.1 — 2026-12-13
+
+- Keep the full investigation and report each finding once. Limit the finding, impact and solution to one or two short sentences each by default.
+
 ## 1.3.0 — 2026-12-13
 
 - Reorganise the skill around owning the design from the user's goal through independent review of the result.
