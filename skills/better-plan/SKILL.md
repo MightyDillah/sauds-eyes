@@ -27,7 +27,7 @@ Use this structure, in this order:
 2. **Rules for running this plan.** Copy the phase lifecycle from section 3 of this skill, worded for this plan, so the document works in a session that has not loaded the skill.
 3. **Permanent requirements.** Constraints every phase must respect: scope, ownership, data, design and compliance boundaries.
 4. **Open items.** Each item names one owner, the user or the agent, and its next action. Items stay here until resolved, whatever happens to the phase that found them.
-5. **Phases.** A checklist first, one line per phase: `- [ ] Phase N — Name`. Then one section per open phase with its scope, what it depends on and a **Done when** condition the user can check.
+5. **Phases.** A checklist first, one line per phase: `- [ ] Phase N — Name`. Then one section per open phase with its scope, what it depends on and a **Done when** condition the user can check. Each open phase also has one **Test** line: the quickest check that proves the phase works, which the user can run as soon as the phase ends. When the work is not visible yet, the phase includes a temporary check that shows pass or fail and names the phase that removes it.
 
 Add a read-only research phase as Phase 0 when the plan rests on unanswered questions: feasibility, platform or legal rules, existing behaviour or user expectations. It ends with a revised plan for approval and changes nothing else.
 
@@ -46,6 +46,7 @@ Remove ambiguity as you write. Every phase states what it delivers and how compl
 **Report.**
 - Report what is new: findings, changes to the plan and what remains unverified, named one by one.
 - Leave out what the plan already says. A requirement the user wrote is known to them.
+- Give the phase's test in one or two lines after the findings. Leave out setup and steps the user already knows.
 - End the report with the question you actually need answered. This is where later phases get rewritten, so the question covers every proposed change to the plan as well as the phase itself.
 - Ask yes or no only when the decision really is binary. When it is not, give the options, your recommendation and what each choice changes in the plan.
 
@@ -66,3 +67,4 @@ Remove ambiguity as you write. Every phase states what it delivers and how compl
 2. **Findings never vanish.** Closing a phase moves its unresolved findings to open items. Nothing found during a phase disappears with it.
 3. **No early close.** A phase is presented for approval only when your own work and research on it are complete.
 4. **One real question.** End with what you need from the user, stated so they can answer without rereading the report.
+5. **Every phase can be tested when it ends.** When only the user can run the test, build them a quick temporary check rather than postponing testing to a later phase.
