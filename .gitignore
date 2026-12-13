@@ -2,6 +2,7 @@
 AGENTS.md
 CLAUDE.md
 .claude/
+.remember/
 
 # OS
 .DS_Store
