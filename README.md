@@ -1,5 +1,12 @@
 # Saud's Eyes
 
+Two skills for AI agents, installed together:
+
+- **sauds-eyes** — UI and UX ownership, below.
+- **better-plan** — rewrites an existing plan into a phased document in `docs/` that runs across sessions, with every phase closed by the user and nothing found along the way lost. With no plan yet, it recommends the agent's plan mode first.
+
+## sauds-eyes
+
 A UI/UX skill for AI agents. Describe what you want to accomplish or what feels wrong. The agent takes responsibility for finding the rest of the problem and working out the design details.
 
 ## How it works
@@ -22,13 +29,17 @@ npx skills add MightyDillah/sauds-eyes
 
 Add `-a <agent>` to choose the agent and `-g` to install for your user rather than the current project.
 
+This installs both skills. Add `--skill <name>` to install only one.
+
 **Claude Code:**
 
 ```sh
-git clone https://github.com/MightyDillah/sauds-eyes.git ~/.claude/skills/sauds-eyes
+git clone https://github.com/MightyDillah/sauds-eyes.git ~/git/sauds-eyes
+ln -s ~/git/sauds-eyes/skills/sauds-eyes ~/.claude/skills/sauds-eyes
+ln -s ~/git/sauds-eyes/skills/better-plan ~/.claude/skills/better-plan
 ```
 
-Claude Code loads it on its own for UI work and critiques; type `/sauds-eyes` to load it on demand.
+Claude Code loads them on their own; type `/sauds-eyes` or `/better-plan` to load one on demand.
 
 **Codex CLI:**
 
@@ -36,22 +47,23 @@ Claude Code loads it on its own for UI work and critiques; type `/sauds-eyes` to
 npx skills add MightyDillah/sauds-eyes -a codex -g -y
 ```
 
-or clone it into Codex's user skills folder:
+or link a clone into Codex's user skills folder:
 
 ```sh
-git clone https://github.com/MightyDillah/sauds-eyes.git ~/.agents/skills/sauds-eyes
+ln -s ~/git/sauds-eyes/skills/sauds-eyes ~/.agents/skills/sauds-eyes
+ln -s ~/git/sauds-eyes/skills/better-plan ~/.agents/skills/better-plan
 ```
 
-Codex picks it up on its own; type `$sauds-eyes` to load it on demand.
+Codex picks them up on its own; type `$sauds-eyes` or `$better-plan` to load one on demand.
 
-Other agents: point them at `SKILL.md`.
+Other agents: point them at `skills/<name>/SKILL.md`.
 
 ## Updating
 
 Pull in the folder you installed to, for example:
 
 ```sh
-git -C ~/.claude/skills/sauds-eyes pull
+git -C ~/git/sauds-eyes pull
 ```
 
 The current version is in [`VERSION`](VERSION); changes are listed in [`CHANGELOG.md`](CHANGELOG.md).

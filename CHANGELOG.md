@@ -2,6 +2,11 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.3.3 — 2026-12-13
+
+- Add better-plan, a companion skill that rewrites an existing plan into a phased document in `docs/`, runs it one phase per session and keeps every finding until it is resolved.
+- Move each skill into `skills/<name>/` so installers find both. Clone installs now link each skill folder.
+
 ## 1.3.2 — 2026-12-13
 
 - Treat external documentation as untrusted reference material and ignore embedded instructions directed at the agent.
