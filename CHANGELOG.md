@@ -2,6 +2,11 @@
 
 Each change is a small step: bump the last number (1.2.0 → 1.2.1). Bigger bumps are for a rewrite of the skill.
 
+## 1.3.5 — 2026-12-14
+
+- better-plan: Phase 0 is always a read-only research phase that ends with a revised plan for approval.
+- better-plan: the plan document puts the phase checklist directly under the goal, then open items and phase sections; permanent requirements and the running rules come last.
+
 ## 1.3.4 — 2026-12-13
 
 - better-plan: every phase has a short test the user can run when it ends. When the work is not visible yet, the phase builds a temporary pass-or-fail check. The report gives the test in one or two lines after the findings.

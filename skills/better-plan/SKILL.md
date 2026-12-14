@@ -21,19 +21,20 @@ When no plan exists, recommend creating one with the agent's built-in plan mode 
 
 Write the rewritten plan to the project's `docs/` folder as one markdown file named after the work. Keep the source plan intact. Read the code and documents the plan depends on before rewriting, so each phase reflects what actually ships.
 
-Use this structure, in this order:
+Use this structure, in this order, so the state of the plan comes first and reference material last:
 
 1. **Title and goal.** What success means for the person the work serves, in their terms. Judge every phase against it.
-2. **Rules for running this plan.** Copy the phase lifecycle from section 3 of this skill, worded for this plan, so the document works in a session that has not loaded the skill.
-3. **Permanent requirements.** Constraints every phase must respect: scope, ownership, data, design and compliance boundaries.
-4. **Open items.** Each item names one owner, the user or the agent, and its next action. Items stay here until resolved, whatever happens to the phase that found them.
-5. **Phases.** A checklist first, one line per phase: `- [ ] Phase N — Name`. Then one section per open phase with its scope, what it depends on and a **Done when** condition the user can check. Each open phase also has one **Test** line: the quickest check that proves the phase works, which the user can run as soon as the phase ends. When the work is not visible yet, the phase includes a temporary check that shows pass or fail and names the phase that removes it.
+2. **Phase checklist.** One line per phase, directly under the goal: `- [ ] Phase N — Name`.
+3. **Open items.** Each item names one owner, the user or the agent, and its next action. Items stay here until resolved, whatever happens to the phase that found them.
+4. **Phases.** One section per open phase, next phase first, with its scope, what it depends on and a **Done when** condition the user can check. Each open phase also has one **Test** line: the quickest check that proves the phase works, which the user can run as soon as the phase ends. When the work is not visible yet, the phase includes a temporary check that shows pass or fail and names the phase that removes it.
+5. **Permanent requirements.** Constraints every phase must respect: scope, ownership, data, design and compliance boundaries.
+6. **Rules for running this plan.** Copy the phase lifecycle from section 3 of this skill, worded for this plan, so the document works in a session that has not loaded the skill.
 
-Add a read-only research phase as Phase 0 when the plan rests on unanswered questions: feasibility, platform or legal rules, existing behaviour or user expectations. It ends with a revised plan for approval and changes nothing else.
+Phase 0 is always a read-only research phase. It checks the plan's assumptions against the code, documents, platform and legal rules, and what users expect. It changes nothing else, and it ends with a revised plan for the user to approve. The work starts at Phase 1.
 
 Remove ambiguity as you write. Every phase states what it delivers and how completion is judged. Every term means one thing throughout. A question only the user can answer becomes an open item owned by the user. Resolve the rest yourself.
 
-**Done when** someone who has never seen the conversation could run the next phase from the document alone, and every question in it has an owner.
+**Done when** someone who has never seen the conversation could run the next phase from the document alone, every question in it has an owner, Phase 0 is research and the checklist sits directly under the goal.
 
 ## 3. Run each phase
 
